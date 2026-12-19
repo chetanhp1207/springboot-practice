@@ -40,10 +40,10 @@ public class StudentService {
                 .orElseThrow(() -> new RuntimeException("Department not found"));
 
         student.setDepartment(department);
-        // Assign department to student
+        
         student.setDepartment(department);
 
-        // Set bidirectional address relationship
+       
         if (student.getAdress() != null) {
             student.getAdress().setStudent(student);
         }
@@ -54,7 +54,6 @@ public class StudentService {
 
         Student savedStudent = repo.save(student);
 
-        // Send OTP email
         try {
             eservice.sendEmail(savedStudent.getEmail(), otp);
             System.out.println("OTP email sent successfully");
@@ -65,7 +64,6 @@ public class StudentService {
         return savedStudent;
     }
 
-    // Verify OTP
     public String verify(int id, String otp) {
 
         Student s = findStudentById(id);

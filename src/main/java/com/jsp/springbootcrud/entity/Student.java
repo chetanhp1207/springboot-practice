@@ -1,5 +1,7 @@
+
 package com.jsp.springbootcrud.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
@@ -10,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -53,47 +56,18 @@ public class Student {
         message = "Enter a valid 10-digit mobile number"
     )
     private String mobile;
-   
+
     private String otp;
+
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn
     @JsonManagedReference
     private Adress adress;
-    
+
     @ManyToOne
     @JoinColumn(name = "department_id")
+    @JsonBackReference("department-students")
     private Department department;
-    public String getOtp() {
-		return otp;
-	}
-
-	public void setOtp(String otp) {
-		this.otp = otp;
-	}
-
-	public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getMobile() {
-        return mobile;
-    }
-
-    public void setMobile(String mobile) {
-        this.mobile = mobile;
-    }
 
     public int getId() {
         return id;
@@ -127,21 +101,51 @@ public class Student {
         this.marks = marks;
     }
 
-	public Adress getAdress() {
-		return adress;
-	}
+    public String getPassword() {
+        return password;
+    }
 
-	public void setAdress(Adress adress) {
-		this.adress = adress;
-	}
+    public void setPassword(String password) {
+        this.password = password;
+    }
 
-	public Department getDepartment() {
-		return department;
-	}
+    public String getEmail() {
+        return email;
+    }
 
-	public void setDepartment(Department department) {
-		this.department = department;
-	}
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-	
+    public String getMobile() {
+        return mobile;
+    }
+
+    public void setMobile(String mobile) {
+        this.mobile = mobile;
+    }
+
+    public String getOtp() {
+        return otp;
+    }
+
+    public void setOtp(String otp) {
+        this.otp = otp;
+    }
+
+    public Adress getAdress() {
+        return adress;
+    }
+
+    public void setAdress(Adress adress) {
+        this.adress = adress;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
 }
